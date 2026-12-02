@@ -7,7 +7,9 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from analyze import CASES, DATA, HERE, METHODS, REPEATS, derive, load_data, region, require, step_points
+from analyze import (
+    CASES, DATA, HERE, METHODS, REPEATS, derive, load_data, region, require, step_points, write_csv,
+)
 
 EXPECTED = {
     1: ((.998309, .999043, 4.211904), (1.032965, .948555, .608234),
@@ -44,6 +46,48 @@ def check_negative_data():
             raise AssertionError(f"accepted invalid {field}")
 
 
+def check_derived_csv(path, expected, identity, exact_counts=()):
+    """Compare regenerated records by key, with exact counts and profile ratios."""
+    with path.open(encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
+        required = set(expected[0])
+        require(reader.fieldnames is not None and len(reader.fieldnames) == len(required)
+                and set(reader.fieldnames) == required, f"{path.name}: unexpected columns")
+        rows = list(reader)
+
+    require(len(rows) == len(expected), f"{path.name}: wrong row count")
+    by_key = {tuple(str(row[field]) for field in identity): row for row in expected}
+    seen = set()
+    for row in rows:
+        require(set(row) == required and all(value is not None for value in row.values()),
+                f"{path.name}: malformed record")
+        key = tuple(row[field] for field in identity)
+        require(key in by_key and key not in seen, f"{path.name}: unexpected or duplicate key {key}")
+        seen.add(key)
+        for field in required.difference(identity):
+            expected_value = by_key[key][field]
+            if field in exact_counts:
+                matches = int(row[field]) == expected_value
+            else:
+                matches = math.isclose(float(row[field]), expected_value, rel_tol=1e-12, abs_tol=1e-12)
+            require(matches, f"{path.name}: stale {field} for {key}")
+
+
+def check_negative_derived(path, expected, identity, exact_counts):
+    # Use isolated copies so the tracked evidence is never touched by a test.
+    with TemporaryDirectory() as folder:
+        fixture = Path(folder) / path.name
+        metric = next(field for field in expected[0] if field not in identity)
+        altered_value = expected[0] | {metric: expected[0][metric] + 1}
+        for rows in (expected[1:], [expected[1], *expected[1:]], [altered_value, *expected[1:]]):
+            write_csv(fixture, rows)
+            try:
+                check_derived_csv(fixture, expected, identity, exact_counts)
+            except ValueError:
+                continue
+            raise AssertionError(f"accepted a missing, duplicate, or stale record in {path.name}")
+
+
 def main():
     records, info = load_data(DATA / "matched_case_metrics.csv")
     require(info["records"] == 400 and info["cases"] == 50, "unexpected design size")
@@ -52,6 +96,15 @@ def main():
     published = json.loads((HERE / "derived/analysis.json").read_text(encoding="utf-8"))
     require(published["by_repeat"] == json.loads(json.dumps(repeats)), "derived analysis is stale")
     require(len(aggregates) == 24 and len(paired) == 400, "incomplete outputs")
+    for filename, rows, identity, exact_counts in (
+        ("aggregation.csv", aggregates, ("repeat", "solver", "metric"), ()),
+        ("paired_ratios.csv", paired, ("repeat", "bank", "case", "solver"), ("delay_slack",)),
+        ("profile_steps.csv", steps, ("repeat", "solver", "metric", "ratio_exact"), ("count", "cases")),
+    ):
+        path = HERE / "derived" / filename
+        check_derived_csv(path, rows, identity, exact_counts)
+        check_negative_derived(path, rows, identity, exact_counts)
+        print(f"PASS: {filename}, {len(rows)} records, including missing/duplicate/stale rejection")
     for rep in REPEATS:
         s = repeats[rep]
         for solver, reference in zip(METHODS, EXPECTED[rep]):

@@ -46,6 +46,14 @@ def panels(height=3.3):
 def aggregation(rows):
     fig, axes = panels()
     estimands = ("ratio_of_sums", "arithmetic_mean", "geometric_mean", "median")
+    limits = {}
+    for metric in METRICS:
+        values = [1.0]
+        values.extend(float(r[k]) for r in rows if r["metric"] == metric for k in estimands)
+        low, high = min(values), max(values)
+        padding = max(.08 * (high - low), .01)
+        limits[metric] = (low - padding, high + padding)
+
     for i, rep in enumerate(REPEATS):
         for j, metric in enumerate(METRICS):
             ax = axes[i, j]
@@ -56,7 +64,7 @@ def aggregation(rows):
                     ax.plot(range(4), [float(r[k]) for k in estimands], color=COLORS[s], marker=MARKS[s],
                             ms=3.8, linewidth=0, markerfacecolor="white" if s == "J51" else COLORS[s])
             ax.set_xticks(range(4), ("Sum", "Mean", "Geo.", "Med."))
-            ax.set_ylim(*((.82, 1.07), (.92, 1.1), (.4, 5.7))[j])
+            ax.set_ylim(*limits[metric])
             if i == 0:
                 ax.set_title(TITLES[j])
             if j == 0:
@@ -92,6 +100,7 @@ def profiles(rows):
 def pareto_and_slack(rows, paired, results):
     fig, axes = panels(3.6)
     fig.subplots_adjust(left=.095, right=.965, bottom=.19, top=.89, hspace=.65, wspace=.49)
+    max_slack = max(int(row["delay_slack"]) for row in paired)
     for i, rep in enumerate(REPEATS):
         s = results[str(rep)]
         for solver in METHODS:
@@ -114,7 +123,7 @@ def pareto_and_slack(rows, paired, results):
         axes[i, 0].set(xlim=(5, 42), ylim=(.835, 1.17),
                        ylabel=f"Repeat {rep}\nTotal area (million)")
         axes[i, 1].set(xlim=(.4, 4.6), ylim=(.835, 1.07), ylabel="Geometric area")
-        axes[i, 2].set(xlim=(0, 49), ylim=(0, 1.04), ylabel="Fraction of cases")
+        axes[i, 2].set(xlim=(-1, max_slack + 2), ylim=(-.025, 1.04), ylabel="Fraction of cases")
         if not i:
             for j, title in enumerate(("Total area and time", "Geometric area and time", "Circuit slack")):
                 axes[i, j].set_title(title)

@@ -9,3 +9,9 @@ The original 14-page report is preserved at baseline `244dbcd54e5f56069a351f1df0
 - Added per-repeat normalized aggregation, empirical performance profiles, Pareto sets, exact simplex intersection and constrained selection. Replaced the area–runtime and slack panel in the manuscript with a two-repeat discrete comparison. Its predecessor remains part of the historical figure archive. Added the threshold counts after the existing casewise appendix.
 - Repaired migrated paths in the report-local data reader, historical report notes and figure inventory. Preserved solver sources, Trial Log files, raw data and the previous evaluation branch.
 - Added the evaluation protocol, derived analysis, source/claim matrices and final audit. Documented where original raw inputs and pre-migration dependencies limit complete benchmark replay.
+
+## F5.1 targeted academic review corrections
+
+- Set a shared data-aware range for each aggregation metric across repeats, restoring both clipped Z1 summed-area points. Checked the other analytical figures and padded the zero-slack boundary.
+- Specified 50 distinct cases with 8–20 inputs in the abstract and clarified which area comparisons depend on the aggregation convention.
+- Extended report-local checks to all derived CSVs and verified rejection of missing, duplicate and stale records. Rebuilt the 18-page manuscript and inspected all five visually changed pages.

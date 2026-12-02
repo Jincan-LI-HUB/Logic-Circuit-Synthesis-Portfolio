@@ -51,7 +51,17 @@ Build environment was Windows, Python 3.13.5, pandas 2.2.3, NumPy 2.1.3, Matplot
 
 The original referenced archive verifier, `Final_integration/integration/verify_evidence.py`, was invoked without its write flag. It stops on the pre-migration manifest's size check for `official/README.md`. The baseline Git blob already differs from the manifest. The same verifier also requires the original input case tree, which is absent from the portfolio. The report-local checks and rebuild use available matched records and do pass. The original matched netlists are unavailable for an all-solvers check that every serialized gate was reachable. The report uses the recorded gate-cost measurements and states this limitation explicitly.
 
-The case set is fixed and the two repeats revisit the same inputs. The archive has no equal-internal-budget control for the comparison of complete architectures. No synthesis runs were added during the revision. Both solver packages, the Research Trial Log, the original Trial Log PDF, all original experimental data and the portfolio-level README retain their baseline Git content. The IWLS branch and its history remain separate. The manuscript branch stays local and remote `main` retains the baseline.
+The case set is fixed and the two repeats revisit the same inputs. The archive has no equal-internal-budget control for the comparison of complete architectures. No synthesis runs were added during the revision. Both solver packages, the Research Trial Log, the original Trial Log PDF, all original experimental data and the portfolio-level README retain their baseline Git content. The IWLS branch and its history remain separate. Publication is confined to the manuscript revision branch. Remote `main` retains the baseline.
+
+## F5.1 targeted correction audit
+
+The review baseline was ebb4b0520c476aaa8590d38cc810d04f78f1ee9a. The abstract now identifies 50 distinct cases with 8–20 input variables. The discussion identifies Integrated Final's consistent relative area advantage across the three principal aggregations and explains the sensitivity of the R10.0–Z1 comparison.
+
+- The plotted weighted-area range is approximately 0.8361–1.1258 in both repeats. It includes the Z1 summed-area ratios of 1.1058342578 and 1.1055851275 with padding. All metrics in the aggregation figure use shared, data-aware limits by metric.
+- Checked all four secondary-analysis figures and the retained empirical contribution, trade-off, resource and ablation plots against their axis bounds. The circuit-slack panel has padding around the zero-slack jump. The performance profiles retain their declared truncation at a factor of two.
+- Recomputed and matched the identities, counts and numeric fields for all 24 aggregation, 400 paired-ratio and 811 profile-step records. Profile ratio identities and integer counts are exact. Continuous values use absolute and relative tolerances of 10^-12. Isolated missing, duplicate and stale-value fixtures were rejected for each CSV. The committed CSV bytes are unchanged.
+- The casewise check and historical report verifier passed. The complete manuscript compiled to 18 pages without unresolved references or overfull boxes. A page-by-page raster comparison identified changes only on pages 1, 10, 13, 15 and 16. Those pages were inspected, including both corrected figure panels.
+- The F5.1 delta consists of main.tex, main.pdf, secondary_analysis/check.py, secondary_analysis/figures.py, secondary_analysis/figures/aggregation.pdf, secondary_analysis/figures/pareto_and_slack.pdf, FINAL_REVISION_AUDIT.md and REVISION_CHANGELOG.md. The original archival verification manifest and its documented reproduction limitations are preserved.
 
 ## Complete changed-file inventory
 
