@@ -1,0 +1,27 @@
+{
+  "iwls": {
+    "url": "https://github.com/alanminko/iwls2026-ls-contest",
+    "revision": "91ad493f4b7732fcbf5384c24c18baef3e07a0c2",
+    "notice": "LICENSE"
+  },
+  "abc": {
+    "url": "https://github.com/berkeley-abc/abc",
+    "revision": "4669be7aff551411bb05fe724389300818625205",
+    "notice": "copyright.txt"
+  },
+  "aiger": {
+    "url": "https://github.com/arminbiere/aiger",
+    "revision": "039ec1a2cc37d3093ac35c4b6df65336b346f409",
+    "notice": "LICENSE"
+  },
+  "python": {
+    "requirements": "setup/requirements.txt"
+  },
+  "source_commit": "244dbcd54e5f56069a351f1df0ffc8c882ba3c4a",
+  "compiler_flags": [
+    "-O2",
+    "-std=c++17",
+    "-pipe",
+    "-DNDEBUG"
+  ]
+}

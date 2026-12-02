@@ -1,0 +1,47 @@
+{
+  "solvers": [
+    "r10",
+    "final"
+  ],
+  "budgets_s": [
+    1,
+    10,
+    60
+  ],
+  "repeats": 1,
+  "costs": {
+    "unit": {
+      "AND2": [
+        1,
+        1
+      ],
+      "OR2": [
+        1,
+        1
+      ],
+      "NOT": [
+        1,
+        1
+      ]
+    },
+    "aig_proxy": {
+      "AND2": [
+        100,
+        100
+      ],
+      "OR2": [
+        100,
+        100
+      ],
+      "NOT": [
+        1,
+        1
+      ]
+    }
+  },
+  "native_memory_kib": 4194304,
+  "external_address_space_kib": 4194304,
+  "verification_timeout_s": 60,
+  "external_grace_s": 0,
+  "cpu": 0
+}

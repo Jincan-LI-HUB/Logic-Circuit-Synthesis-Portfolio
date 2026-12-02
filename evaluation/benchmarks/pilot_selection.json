@@ -1,0 +1,65 @@
+{
+  "rule": "Sort supported benchmarks by (truth-table bits, input count, output count, benchmark ID). Split into four equal-count strata using floor(k*N/4) boundaries. Within each stratum, choose indices floor((2*j+1)*stratum_size/6) for j=0,1,2 (zero-based).",
+  "random_seed": null,
+  "strata": [
+    {
+      "population": 25,
+      "min_bits": 1024,
+      "max_bits": 114688,
+      "selected": [
+        "ex270",
+        "ex257",
+        "ex286"
+      ]
+    },
+    {
+      "population": 25,
+      "min_bits": 229376,
+      "max_bits": 524288,
+      "selected": [
+        "ex292",
+        "ex241",
+        "ex249"
+      ]
+    },
+    {
+      "population": 25,
+      "min_bits": 524288,
+      "max_bits": 1048576,
+      "selected": [
+        "ex201",
+        "ex209",
+        "ex217"
+      ]
+    },
+    {
+      "population": 25,
+      "min_bits": 1048576,
+      "max_bits": 2097152,
+      "selected": [
+        "ex226",
+        "ex234",
+        "ex284"
+      ]
+    }
+  ],
+  "supported": 100,
+  "pilot_ids": [
+    "ex270",
+    "ex257",
+    "ex286",
+    "ex292",
+    "ex241",
+    "ex249",
+    "ex201",
+    "ex209",
+    "ex217",
+    "ex226",
+    "ex234",
+    "ex284"
+  ],
+  "smoke_ids": [
+    "ex265",
+    "ex254"
+  ]
+}
