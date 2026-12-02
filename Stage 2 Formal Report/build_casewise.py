@@ -32,6 +32,8 @@ def render():
         r'\midrule',
     ]
     for repeat in (1, 2):
+        if repeat == 2:
+            lines.append(r'\newpage')
         frame = matched(repeat)
         area = paired(frame, 'area')
         delay = paired(frame, 'delay')
