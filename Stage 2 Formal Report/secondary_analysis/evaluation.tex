@@ -1,0 +1,99 @@
+\subsection{Matched aggregation and performance profiles}
+\label{sec:secondary}
+Let \(x_{ism}\) denote metric \(m\) for solver \(s\) on case \(i\) in a fixed repeat, and let \(b_{im}=x_{i,\mathrm{R10.0},m}\). Area, delay and synthesis runtime are minimized. We only compare eligible records under their original functional, delay and resource requirements. All baseline measurements are positive. Define
+\begin{align}
+ r_{ism}&=x_{ism}/b_{im},\\
+ R_{sm}&=\frac{\sum_i x_{ism}}{\sum_i b_{im}}
+       =\sum_i \frac{b_{im}}{\sum_j b_{jm}}r_{ism},\\
+ \bar r_{sm}&=\frac{1}{50}\sum_i r_{ism},\qquad
+ g_{sm}=\exp\!\left(\frac{1}{50}\sum_i\log r_{ism}\right).
+ \label{eq:ratiogeo}
+\end{align}
+\(R_{sm}\) compares the total recorded costs and weights cases by baseline cost. This is meaningful for the total area and total time of the bank. A delay sum only summarizes the case delays. The arithmetic mean gives equal weight to the ratios themselves. The geometric mean gives equal weight on the log scale. It summarizes multiplicative differences and preserves ratio identities under a change of reference. The median and quartiles describe the distribution and its central casewise behavior. These estimands can differ even on the same matched cases \cite{fleming1986}.
+
+\begin{table}[!t]
+\caption{Geometric mean ratios relative to R10.0. Lower is better for every metric.}
+\label{tab:geometric}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Rep. & Solver & Area & Delay & Time\\
+\midrule
+\GeometricRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+In repeat 1, the Integrated Final area ratio is \(0.856079\) by sums, \(0.877843\) by arithmetic mean and \(0.864550\) by geometric mean. The same comparisons for time give \(2.195304\), \(3.008125\), and \(2.328121\). The total-delay ratio is \(1.052057\). The median casewise area ratio is 0.868 in both repeats, with inclusive quartiles 0.785 and 0.962. The corresponding time-ratio medians are 2.316 and 2.262, with quartile ranges 1.663--3.668 and 1.573--3.647. Figure~\ref{fig:aggregate} shows the sensitivity across solvers and repeats. The geometric mean vectors in Table~\ref{tab:geometric} are the primary inputs to the multi-objective comparisons.
+
+\begin{figure*}[!tb]
+\centering\includegraphics[width=\textwidth]{secondary_analysis/figures/aggregation.pdf}
+\caption{Summed-cost ratio, arithmetic mean of ratios, geometric mean of ratios and median ratio to R10.0. Points are summaries of measured data. Each repeat uses the same fixed 50 cases.}
+\label{fig:aggregate}
+\end{figure*}
+
+Following Dolan and Mor\'e \cite{dolan2002}, for each repeat and metric we set \(p_{ism}=x_{ism}/\min_{q}x_{iqm}\), where the minimum uses the four observed eligible methods on that case. A failure would be ineligible at every finite threshold. The profile is
+\begin{equation}
+ \rho_{sm}(\kappa)=50^{-1}\#\{i:p_{ism}\le\kappa\},\qquad\kappa\ge1.
+ \label{eq:profile}
+\end{equation}
+All four methods are eligible on every case in these repeats. Ties count at \(\kappa=1\). The empirical curves jump at measured ratios, and the denominator stays fixed at 50. Integrated Final reaches \(47/50\) within a factor of 1.10 for area in each repeat. The curves are plotted through \(\kappa=2\). Table~\ref{tab:thresholds} in Appendix~\ref{sec:appendix} gives counts at the five designated thresholds.
+
+\begin{figure*}[!tb]
+\centering\includegraphics[width=\textwidth]{secondary_analysis/figures/performance_profiles.pdf}
+\caption{Empirical performance profiles for weighted area, weighted delay and reported synthesis time. The comparison set is Z1, J51, R10.0 and Integrated Final in both matched repeats. Each jump is at an observed eligible ratio.}
+\label{fig:profiles}
+\end{figure*}
+
+\subsection{Observed Pareto sets and preference regions}
+\label{sec:decision}
+We use componentwise minimization. A point is dominated if another observed solver is no worse in every named metric and strictly better in at least one. In both repeats J51, R10.0 and Integrated Final are nondominated in \emph{summed area and summed runtime} and in \emph{geometric mean area and runtime}. Adding geometric mean delay to the latter makes all four solvers nondominated. In particular, Z1 has slightly lower geometric area and delay than R10.0, and J51 and Integrated Final each lose to Z1 in at least one coordinate.
+
+For each repeat define \(f_s=(g_{sA},g_{sD},g_{sT})\), using Eq.~\eqref{eq:ratiogeo}. To illustrate preferences we first aggregate and then minimize \(J_s(w)=w^\top f_s\) over the four recorded vectors for each \(w\) in the nonnegative unit simplex \cite{marler2010}. This defines a retrospective decision rule and has no role in historical evaluations. Its ordering can differ from averaging casewise scores.
+
+Writing IF for Integrated Final, let \(\xi=f_{\mathrm{IF}}-f_{\mathrm{R10.0}}\). In the two-method comparison \F{} is weakly preferred precisely when \(-\xi_A w_A\ge \xi_D w_D+\xi_T w_T\), with equality at ties. Here \(\xi_A<0\), \(\xi_D>0\) and \(\xi_T>0\) in both repeats. On the area--delay edge (\(w_T=0\)), equality occurs at
+\begin{equation}
+ w_A=\frac{\xi_D}{\xi_D-\xi_A}.
+\end{equation}
+The two-method thresholds are \(26.0707\%\) and \(26.2238\%\). With all four available, J51 is optimal at the low-area-weight end of that edge. The J51--Integrated Final boundaries are \(37.0708\%\) and \(37.2195\%\) area weight, respectively.
+
+For all three objectives the optimal region of solver \(s\) is the simplex intersected with the half-planes \((f_s-f_q)^\top w\le0\) for every comparator \(q\). We solve the boundary intersections in two coordinates, test their feasibility exactly for the stored coefficients and compute the polygon areas. Only J51 and Integrated Final attain the minimum on this simplex. Integrated Final occupies \(5.6126\%\) and \(5.7351\%\) of the two simplices, with J51 taking the complement, apart from ties on the shared edge. Geometric area of a weight region measures sensitivity to this parameterization. It supplies no probability distribution on user preferences.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.84\textwidth]{secondary_analysis/figures/weight_simplex.pdf}
+\caption{Optimal regions of the three-objective linear scalarization over the four measured vectors. Corners assign full weight to one metric. The line between regions is the pairwise tie.}
+\label{fig:weights}
+\end{figure*}
+
+\paragraph{An efficient point without supporting weights}
+In each repeat the convex combination
+\[
+ h=0.8f_{\mathrm{J51}}+0.2f_{\mathrm{IF}}
+\]
+is strictly below \((1,1,1)=f_{\mathrm{R10.0}}\) in every component. The vectors are approximately \((0.999282,0.968397,0.952211)\) and \((0.999496,0.968397,0.964065)\). Thus \(w^\top h < w^\top f_{\mathrm{R10.0}}\) for every nonnegative \(w\) summing to one, including weights on the boundary. If both \(w^\top f_{\mathrm{J51}}\) and \(w^\top f_{\mathrm{IF}}\) were at least \(w^\top f_{\mathrm{R10.0}}\), their convex average would also be at least that value, a contradiction. The convex combination is only a certificate. The recorded R10.0 point remains Pareto-efficient in this three-objective space.
+
+Switching to arithmetic means of the R10.0-normalized ratios gives R10.0 a positive region of \(35.61\%\) and \(67.86\%\), respectively. Using geometric means of casewise ratios to the observed best rescales each objective coordinate by its own constant. The Pareto set and existence of supporting weights are invariant under this positive rescaling, but the region areas in the new coordinates can change. Integrated Final's region then covers \(3.47\%\) and \(3.62\%\). These shifts illustrate the dependence of preference area on the estimand and normalization.
+
+\subsection{Constrained selection}
+An alternative is to minimize \(g_A\) among the recorded solvers satisfying \(g_D\le\epsilon_D\) and \(g_T\le\epsilon_T\). Taking both upper bounds equal to one admits J51 and R10.0 in each repeat. R10.0 then has smaller geometric area (1 versus approximately 1.033). The two constraints apply to the aggregate ratios. Requiring each individual delay and runtime to be no greater than the corresponding R10.0 measurement admits only R10.0. That pointwise comparison differs from respecting each input's own delay and time limits, which all four solvers did in the matched runs.
+
+\begin{table}[!t]
+\caption{Retrospective constrained choice. All entries had feasible original inputs. Shares are maxima of reported case runtime divided by that case's own time limit.}
+\label{tab:constraints}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Solver & \(g_D,g_T\le 1\) & \multicolumn{2}{c}{Max. time share (\%)}\\
+ & (both repeats) & Rep. 1 & Rep. 2\\
+\midrule
+Z1 & No & 63.04 & 67.52\\
+J51 & Yes & 97.92 & 96.93\\
+R10.0 & Yes, selected & 21.95 & 23.62\\
+Integrated Final & No & 51.94 & 51.95\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+J51 has the lowest total runtime while approaching one case's limit in both repeats (Table~\ref{tab:constraints}). With a smaller observed maximum share, R10.0 has a different resource exposure. The earlier interrupted J51 invocation on Stage~2/016 reached the limit and sits outside both complete repeats. This diagnostic and the retrospective caps leave open what a new run under tighter limits would produce.
