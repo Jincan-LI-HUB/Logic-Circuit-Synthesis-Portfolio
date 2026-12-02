@@ -1,6 +1,6 @@
-# Quick Start — Truth Table to Circuit
+# Quick Start — Logic Circuit Synthesis Portfolio
 
-**Integrated Final** is the Stage 2 team solver planned for submission. Use Linux or WSL2 with Git, a C++17 GCC toolchain, GNU Make, Python 3 and NumPy. The course evaluator is a Linux x86-64 executable. The original course specification, benchmark inputs, and official evaluator are not redistributed due to copyright and course-material restrictions. Full benchmark replay requires authorized access to those materials; the historical experimental records remain available. Clone on the Linux filesystem when using WSL.
+**Integrated Final** is the collaborative solver; **R10.0** is the independent research freeze. Use Linux or WSL2 with Git, a C++17 GCC toolchain, GNU Make, Python 3 and NumPy. The course evaluator is a Linux x86-64 executable. The original course specification, benchmark inputs, and official evaluator are not redistributed due to copyright and course-material restrictions. Full benchmark replay requires authorized access to those materials; the historical experimental records remain available. Clone on the Linux filesystem when using WSL.
 
 ## 1. Clone, build and verify Integrated Final
 
@@ -16,7 +16,7 @@ make -C "$team" stage2
 python3 "$team/tools/check_circuit.py" Final_integration/examples/shared_outputs.txt "$out/case_001.net"
 ```
 
-The checker reports exact truth-table equivalence, area, circuit delay and target attainment. Expect `"valid": true` and `"target_met": true` for this input. The clone option preserves the byte identities used by the evidence verifier.
+The checker reports exact truth-table equivalence, area, circuit delay and target attainment. Expect `"valid": true` and `"target_met": true` for this input. The clone option avoids line-ending conversion. This example uses the included self-authored fixture and does not require the original course assets.
 
 ## 2. Evaluate both released banks (requires separately authorized course assets)
 
@@ -50,36 +50,33 @@ UFUG2106_Round10_0_Delivery/build/verify_exhaustive \
 
 To run the course evaluator against this freeze, use the absolute path to `UFUG2106_Round10_0_Delivery/build/submission_synth` as its program argument. Keep the output directory separate from the Integrated Final run. The historical [R10.0 runner](UFUG2106_Round10_0_Delivery/run_round100.sh) supports `--local-only`, `--quick` and the full controlled experiment. The full default runs 600 policy-case evaluations.
 
-## Rebuild the reports and check the archives
+## Rebuild the academic manuscript from retained evidence
 
-The original report sources and research scripts are preserved without changes. Some historical regeneration or verification commands require the original archive, including its earlier solver paths and course assets.
+The revised 18-page manuscript and secondary evaluation can be regenerated without invoking a solver or accessing the restricted benchmark inputs. Use Python 3.11 or later with NumPy, pandas and Matplotlib, and TeX Live with IEEEtran, pdfLaTeX, BibTeX, latexmk and the packages listed in the manuscript.
 
-Install Python packages `numpy`, `pandas` and `matplotlib` for the plots and numerical checks. Use pdfLaTeX, BibTeX, IEEEtran and the LaTeX packages in the two masters. The optional historical reassembly uses PyMuPDF 1.26.4 or later.
+From the repository root:
 
 ```bash
 cd "Stage 2 Formal Report"
-python3 build_casewise.py
-python3 verify.py
-python3 ../Final_integration/integration/verify_evidence.py
-python3 build_phase_c_figures.py
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-bibtex main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-
-cd Research_Trial_Log
-python3 scripts/verify_evidence.py
-cd tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-cp main.pdf ../UFUG2106_Stage2_Research_Trial_Log_v3.pdf
+python3 -B build_casewise.py --check
+python3 -B verify.py
+python3 -B secondary_analysis/analyze.py
+python3 -B secondary_analysis/check.py
+python3 -B secondary_analysis/figures.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ```
 
-Without `latexmk`, run pdfLaTeX in the Trial Log's `tex/` directory until the contents and labels stabilize. The Trial Log uses a bibliography embedded in its master. The Formal Report builds its bibliography from `references.bib`. For repeat 2 figures, pass `--repeat 2 --out DIR` to `build_phase_c_figures.py`.
+To regenerate the original casewise table, use `python3 -B build_casewise.py`. To regenerate the retained historical figures, use `python3 -B build_phase_c_figures.py --out <scratch-directory>` (replace the placeholder with an actual directory). Use scratch output so the preserved Trial Log graphics are not overwritten. Without latexmk, run pdfLaTeX, BibTeX and pdfLaTeX twice more on `main`.
 
-- [Formal Report PDF](Stage%202%20Formal%20Report/main.pdf) and [build guide](Stage%202%20Formal%20Report/README.md)
+- [Academic manuscript PDF](Stage%202%20Formal%20Report/main.pdf) and [report build guide](Stage%202%20Formal%20Report/README.md)
+- [Secondary-analysis protocol](Stage%202%20Formal%20Report/secondary_analysis/PROTOCOL.md) and [revision audit](Stage%202%20Formal%20Report/FINAL_REVISION_AUDIT.md)
 - [Unified Research Trial Log PDF](Stage%202%20Formal%20Report/Research_Trial_Log/UFUG2106_Stage2_Research_Trial_Log_v3.pdf) and [historical reassembly guide](Stage%202%20Formal%20Report/Research_Trial_Log/README.md)
 - [Original trial log](trial_log_record.pdf)
 
-Published results come from the archived runs. Search depends on elapsed time, so a fresh run can produce a different circuit. Course submission status, official scores and hidden-case performance remain unverified.
+## Historical reproduction limits
+
+The Trial Log and original solver evidence remain unchanged. Some historical checks and regeneration commands require the pre-migration archive, including original paths and restricted course assets. In particular, `Final_integration/integration/verify_evidence.py` references a pre-migration manifest and cannot fully pass in this public checkout: the migrated `official/README.md` differs from the original manifest, and the restricted truth tables are absent. Do not change the historical manifest to bypass these checks.
+
+The report-local commands above were validated during the academic revision. They reproduce the retained-data analysis and manuscript, not the original solver runs. Time-bounded search may produce different circuits on fresh runs. Course submission status, official scores and hidden-case performance remain unverified.
 
 [Repository overview](README.md)
