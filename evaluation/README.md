@@ -15,6 +15,7 @@ py="$work/venv/bin/python"
 "$py" -m evaluation.benchmarks.profile "$work/deps/iwls" evaluation/benchmarks
 "$py" -m evaluation.tests.validate "$work"
 "$py" -m evaluation.runner.pilot "$work" smoke "$work/smoke.csv"
+"$py" -m evaluation.setup.environment "$work"
 "$py" -m evaluation.runner.pilot "$work" pilot "$work/pilot_raw_results.csv"
 "$py" -m evaluation.analysis.analyze "$work" "$work/pilot_raw_results.csv" evaluation
 ```

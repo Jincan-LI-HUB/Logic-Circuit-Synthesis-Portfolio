@@ -30,7 +30,7 @@ def main(iwls, out):
             supported=supported, unsupported_reason="" if supported else "input_count_outside_1_to_20",
             source_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
     with (out / "benchmark_profile.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, rows[0])
+        w = csv.DictWriter(f, rows[0], lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     eligible = sorted((r for r in rows if r["supported"]), key=lambda r: (

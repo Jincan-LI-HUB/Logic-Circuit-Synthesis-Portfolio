@@ -14,12 +14,6 @@ SOURCES = {
     "final": "Final_integration/src/synth_stage2.cpp",
     "verify": "UFUG2106_Round10_0_Delivery/tests/verify_exhaustive.cpp",
 }
-PROTECTED = [
-    "UFUG2106_Round10_0_Delivery", "Final_integration",
-    "Stage 2 Formal Report", "trial_log_record.pdf",
-]
-
-
 def git(*args):
     repo = EVAL.parent
     return subprocess.check_output(["git", "-c", f"safe.directory={repo}", "-C", repo, *args])
