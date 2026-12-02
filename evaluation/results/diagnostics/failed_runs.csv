@@ -1,0 +1,1 @@
+benchmark_id,solver,profile,repeat,status,n_inputs,n_outputs,budget_s,timeout_s,native_memory_kib,external_address_space_kib,native_target,synthesis_wall_s,peak_rss_kib,exit_code,native_gate_count,native_area,native_delay,native_target_met,native_equivalence,ascii_aig_ands,ascii_aig_depth,aig_ands,aig_depth,abc_equivalence,aig_sha256,diagnostic,diagnostics_dir

@@ -1,0 +1,519 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "test": "identity",
+      "passed": true,
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "test": "negation",
+      "passed": true,
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "test": "constants_with_nonconstant_first_output",
+      "passed": true,
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "test": "official_reader_constant_only",
+      "passed": true,
+      "expected": "cec_execution_error"
+    },
+    {
+      "test": "constant_only_explicit_ports",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "and_or",
+      "passed": true,
+      "expected": [
+        2,
+        1
+      ]
+    },
+    {
+      "test": "xor_and_parity",
+      "passed": true,
+      "expected": [
+        6,
+        4
+      ]
+    },
+    {
+      "test": "mux_asymmetry_repetition",
+      "passed": true,
+      "expected": [
+        4,
+        2
+      ]
+    },
+    {
+      "test": "shared_multi_output",
+      "passed": true,
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "test": "abc_reader_normalization",
+      "passed": true,
+      "expected": [
+        1,
+        1
+      ]
+    },
+    {
+      "test": "random2_r10_unit",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random2_r10_aig_proxy",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random2_final_unit",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random2_final_aig_proxy",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random3_r10_unit",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random3_r10_aig_proxy",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random3_final_unit",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random3_final_aig_proxy",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random4_r10_unit",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random4_r10_aig_proxy",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random4_final_unit",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "random4_final_aig_proxy",
+      "passed": true,
+      "expected": "verified"
+    },
+    {
+      "test": "wrong_assignment",
+      "passed": true,
+      "expected": "native_non_equivalent"
+    },
+    {
+      "test": "wrong_output_order",
+      "passed": true,
+      "expected": "native_non_equivalent"
+    },
+    {
+      "test": "wrong_input_order",
+      "passed": true,
+      "expected": "native_non_equivalent"
+    },
+    {
+      "test": "unsupported_gate",
+      "passed": true,
+      "expected": "native_illegal"
+    },
+    {
+      "test": "bad_arity",
+      "passed": true,
+      "expected": "native_illegal"
+    },
+    {
+      "test": "bad_reference",
+      "passed": true,
+      "expected": "native_illegal"
+    },
+    {
+      "test": "missing_output",
+      "passed": true,
+      "expected": "native_illegal"
+    },
+    {
+      "test": "nonbinary_truth",
+      "passed": true,
+      "expected": "rejected truth"
+    },
+    {
+      "test": "wrong_length",
+      "passed": true,
+      "expected": "rejected truth"
+    },
+    {
+      "test": "different_lengths",
+      "passed": true,
+      "expected": "rejected truth"
+    },
+    {
+      "test": "invalid_aiger",
+      "passed": true,
+      "expected": "invalid_aiger"
+    },
+    {
+      "test": "abc_wrong_outputs",
+      "passed": true,
+      "expected": "cec_non_equivalent"
+    },
+    {
+      "test": "cec_undecided",
+      "passed": true,
+      "expected": "cec_undecided"
+    },
+    {
+      "test": "cec_execution_error",
+      "passed": true,
+      "expected": "cec_execution_error"
+    },
+    {
+      "test": "cec_timeout",
+      "passed": true,
+      "expected": "cec_timeout"
+    },
+    {
+      "test": "solver_crash",
+      "passed": true,
+      "expected": "solver_crash"
+    },
+    {
+      "test": "solver_timeout",
+      "passed": true,
+      "expected": "solver_timeout"
+    },
+    {
+      "test": "solver_nonzero_exit",
+      "passed": true,
+      "expected": "solver_nonzero_exit"
+    },
+    {
+      "test": "solver_execution_error",
+      "passed": true,
+      "expected": "solver_execution_error"
+    }
+  ],
+  "scoring": {
+    "frontiers": 100,
+    "exact_table_cells": 817,
+    "lower_bound_cells": 378,
+    "higher_table_scores": [
+      {
+        "benchmark": "ex211",
+        "team": "hkust",
+        "table_score": 61.9167,
+        "published_score": 61.8333
+      },
+      {
+        "benchmark": "ex253",
+        "team": "ningbo",
+        "table_score": 67.2,
+        "published_score": 67.1
+      },
+      {
+        "benchmark": "ex253",
+        "team": "ntu",
+        "table_score": 63.2,
+        "published_score": 63.1
+      },
+      {
+        "benchmark": "ex253",
+        "team": "nup",
+        "table_score": 97.2,
+        "published_score": 97.1
+      },
+      {
+        "benchmark": "ex253",
+        "team": "sjtu1",
+        "table_score": 69.5,
+        "published_score": 69.4
+      }
+    ],
+    "examples": [
+      {
+        "benchmark": "ex200",
+        "team": "cuhk",
+        "score": "27.0185"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "freiburg",
+        "score": "46.7963"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "hkust",
+        "score": "25.2963"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "lix",
+        "score": "10.1852"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "ningbo",
+        "score": "32.4815"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "nthu",
+        "score": "97.8148"
+      },
+      {
+        "benchmark": "ex201",
+        "team": "ntu",
+        "score": "43.9062"
+      },
+      {
+        "benchmark": "ex205",
+        "team": "nup",
+        "score": "85.7174"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "sjtu1",
+        "score": "27.5556"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "sjtu2",
+        "score": "25.5926"
+      },
+      {
+        "benchmark": "ex200",
+        "team": "thu",
+        "score": "45.0000"
+      },
+      {
+        "benchmark": "ex205",
+        "team": "ucla",
+        "score": "19.1087"
+      }
+    ],
+    "published_total_rows_checked": 12,
+    "archive_audit": {
+      "pilot_tables_checked": 12,
+      "archive_differences": [
+        {
+          "benchmark": "ex211",
+          "depth": 15,
+          "table_area": 174,
+          "archived_area": 173
+        },
+        {
+          "benchmark": "ex253",
+          "depth": 15,
+          "table_area": 116,
+          "archived_area": 115
+        }
+      ],
+      "corrected_scores": [
+        {
+          "benchmark": "ex211",
+          "team": "hkust",
+          "table_score": 61.9167,
+          "published_score": 61.8333,
+          "archive_score": "61.8333"
+        },
+        {
+          "benchmark": "ex253",
+          "team": "ningbo",
+          "table_score": 67.2,
+          "published_score": 67.1,
+          "archive_score": "67.1000"
+        },
+        {
+          "benchmark": "ex253",
+          "team": "ntu",
+          "table_score": 63.2,
+          "published_score": 63.1,
+          "archive_score": "63.1000"
+        },
+        {
+          "benchmark": "ex253",
+          "team": "nup",
+          "table_score": 97.2,
+          "published_score": 97.1,
+          "archive_score": "97.1000"
+        },
+        {
+          "benchmark": "ex253",
+          "team": "sjtu1",
+          "table_score": 69.5,
+          "published_score": 69.4,
+          "archive_score": "69.4000"
+        }
+      ]
+    }
+  },
+  "identity": {
+    "config": {
+      "solvers": [
+        "r10",
+        "final"
+      ],
+      "budgets_s": [
+        1,
+        10,
+        60
+      ],
+      "repeats": 1,
+      "costs": {
+        "unit": {
+          "AND2": [
+            1,
+            1
+          ],
+          "OR2": [
+            1,
+            1
+          ],
+          "NOT": [
+            1,
+            1
+          ]
+        },
+        "aig_proxy": {
+          "AND2": [
+            100,
+            100
+          ],
+          "OR2": [
+            100,
+            100
+          ],
+          "NOT": [
+            1,
+            1
+          ]
+        }
+      },
+      "native_memory_kib": 4194304,
+      "external_address_space_kib": 4194304,
+      "verification_timeout_s": 60,
+      "external_grace_s": 0,
+      "cpu": 0
+    },
+    "selection": {
+      "rule": "Sort supported benchmarks by (truth-table bits, input count, output count, benchmark ID). Split into four equal-count strata using floor(k*N/4) boundaries. Within each stratum, choose indices floor((2*j+1)*stratum_size/6) for j=0,1,2 (zero-based).",
+      "random_seed": null,
+      "strata": [
+        {
+          "population": 25,
+          "min_bits": 1024,
+          "max_bits": 114688,
+          "selected": [
+            "ex270",
+            "ex257",
+            "ex286"
+          ]
+        },
+        {
+          "population": 25,
+          "min_bits": 229376,
+          "max_bits": 524288,
+          "selected": [
+            "ex292",
+            "ex241",
+            "ex249"
+          ]
+        },
+        {
+          "population": 25,
+          "min_bits": 524288,
+          "max_bits": 1048576,
+          "selected": [
+            "ex201",
+            "ex209",
+            "ex217"
+          ]
+        },
+        {
+          "population": 25,
+          "min_bits": 1048576,
+          "max_bits": 2097152,
+          "selected": [
+            "ex226",
+            "ex234",
+            "ex284"
+          ]
+        }
+      ],
+      "supported": 100,
+      "pilot_ids": [
+        "ex270",
+        "ex257",
+        "ex286",
+        "ex292",
+        "ex241",
+        "ex249",
+        "ex201",
+        "ex209",
+        "ex217",
+        "ex226",
+        "ex234",
+        "ex284"
+      ],
+      "smoke_ids": [
+        "ex265",
+        "ex254"
+      ]
+    },
+    "source_commit": "244dbcd54e5f56069a351f1df0ffc8c882ba3c4a",
+    "file_sha256": {
+      "bin/r10": "e4c698e6366e879b9b4b8e447e5a87e127f14842ed41cfe647401e894566c5db",
+      "bin/final": "f0a026a97b7dd3e359e976170c3f607ed89113d08c1399dcee443e5b7abe9360",
+      "bin/verify": "5d7ff94b2075e4669dbf25264bdcbc3ba1eb69b458349e9379082d7ecd4ec74c",
+      "deps/abc/abc": "ad6129c1cb2504ca16634dc82e64eff7b360772f151db4b4c968f3ef403c750b",
+      "deps/aiger/aigtoaig": "76c3f51b4f87c96d1774027e2d4e6f2f9246e0b480a873e78fdab8effcd4d3af",
+      "runner/monitor.py": "2509a7d0b2d895c9969ac0833038eb874cd41ba0e8bfc2d8f9bc68dfcb7bbadb",
+      "runner/pilot.py": "326422cb9c6499758693e251505ead4432782282c57b04c851a7ecef59c9e0c6",
+      "runner/pipeline.py": "8fe465f8ff22419de5de0ab4afa6a438082695f3f544aeb34e5aa996df036d1e",
+      "adapters/formats.py": "0284d44acb8d3cf50bb0aab905e17b087c26af64b8713cdecd782396b19758fe"
+    }
+  },
+  "smoke": {
+    "executions": 8,
+    "verified": 8
+  },
+  "historical_improvements_rechecked": 0
+}

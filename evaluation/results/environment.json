@@ -1,0 +1,57 @@
+{
+  "pilot_start_local": "2026-12-02T20:05:27+08:00",
+  "initial_branch": "research/iwls2026-pilot",
+  "initial_working_tree": "clean; Windows checkout uses core.autocrlf=true",
+  "initial_commit": "244dbcd54e5f56069a351f1df0ffc8c882ba3c4a",
+  "initial_remote_main": "244dbcd54e5f56069a351f1df0ffc8c882ba3c4a",
+  "initial_remote_research_branch": null,
+  "os": "Ubuntu 24.04.4 LTS",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+  "visible_logical_cpus": 24,
+  "timed_vcpu": 0,
+  "memory": {
+    "MemTotal": "16081048 kB",
+    "MemAvailable": "14899852 kB",
+    "SwapTotal": "4194304 kB"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "compiler_flags": [
+    "-O2",
+    "-std=c++17",
+    "-pipe",
+    "-DNDEBUG"
+  ],
+  "python": "3.12.3",
+  "python_packages": [
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.10.8",
+    "numpy==2.2.6",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+  ],
+  "native_work_filesystem": "ext4",
+  "abc_version": "UC Berkeley, ABC 1.01 (compiled Dec  2 2026 19:54:02)",
+  "abc_build_options": [
+    "ABC_USE_NO_READLINE=1"
+  ],
+  "revisions": {
+    "iwls": "91ad493f4b7732fcbf5384c24c18baef3e07a0c2",
+    "abc": "4669be7aff551411bb05fe724389300818625205",
+    "aiger": "039ec1a2cc37d3093ac35c4b6df65336b346f409"
+  },
+  "binary_sha256": {
+    "bin/r10": "e4c698e6366e879b9b4b8e447e5a87e127f14842ed41cfe647401e894566c5db",
+    "bin/final": "f0a026a97b7dd3e359e976170c3f607ed89113d08c1399dcee443e5b7abe9360",
+    "bin/verify": "5d7ff94b2075e4669dbf25264bdcbc3ba1eb69b458349e9379082d7ecd4ec74c",
+    "deps/abc/abc": "ad6129c1cb2504ca16634dc82e64eff7b360772f151db4b4c968f3ef403c750b",
+    "deps/aiger/aigtoaig": "76c3f51b4f87c96d1774027e2d4e6f2f9246e0b480a873e78fdab8effcd4d3af"
+  }
+}
