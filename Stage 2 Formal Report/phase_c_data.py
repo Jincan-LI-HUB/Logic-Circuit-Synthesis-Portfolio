@@ -5,7 +5,7 @@ import pandas as pd
 
 
 REPORT = Path(__file__).resolve().parent
-ARCHIVE = REPORT.parent / 'Final_Submission_by_Zeyun_DU' / 'integration'
+ARCHIVE = REPORT.parent / 'Final_integration' / 'integration'
 DATA = ARCHIVE / 'data'
 METHODS = ['Z1', 'J51', 'R10.0', 'Integrated Final']
 BANKS = ['stage1', 'stage2']
