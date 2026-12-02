@@ -1,82 +1,75 @@
-# Truth Table to Circuit — Logic Circuit Synthesis Portfolio
+# Resource-Constrained Multi-Output Boolean Circuit Synthesis and Optimization
 
-**HKUST (Guangzhou) · Discrete Mathematics research project**  
-**Core implementation:** C++17 · **Evaluation/research tools:** Python 3, shell scripts, LaTeX
+**Jincan Li · Zeyun Du | HKUST (Guangzhou) | 2026**
 
-[Quick Start](QUICK_START.md) · [Final integration](Final_integration/) · [R10.0](UFUG2106_Round10_0_Delivery/) · [Formal Report (PDF)](Stage%202%20Formal%20Report/main.pdf) · [Complete Research Trial Log (PDF)](Stage%202%20Formal%20Report/Research_Trial_Log/UFUG2106_Stage2_Research_Trial_Log_v3.pdf) · [Original trial log (PDF)](trial_log_record.pdf)
+A research portfolio on exact Boolean synthesis, shared-DAG optimization, bounded heuristic search, and empirical area–delay–runtime trade-offs. Implemented in C++17, with Python analysis and an IEEEtran research manuscript.
 
-## Overview
+**[Read the 18-page research manuscript (PDF)](Stage%202%20Formal%20Report/main.pdf)** · [Quick start](QUICK_START.md) · [Research trial log (PDF)](Stage%202%20Formal%20Report/Research_Trial_Log/UFUG2106_Stage2_Research_Trial_Log_v3.pdf)
 
-The project synthesizes a **functionally equivalent, acyclic multi-output combinational circuit** from a complete Boolean truth table. The generated netlist uses only `AND2`, `OR2`, and `NOT` gates, and must respect per-instance gate costs and synthesis resource limits. The principal circuit-quality measures are:
+## Research problem
 
-- **Area:** sum of the given area costs of the emitted gates;
-- **Circuit delay:** longest output-path delay under the given gate-delay costs;
-- **Synthesis runtime / memory:** resources used by the synthesis *program*, not by the circuit.
+Given a complete multi-output truth table, construct an equivalent acyclic circuit using AND2, OR2 and NOT gates. Minimize weighted gate area subject to the specified circuit-delay target and synthesis resource limits. Equivalent Boolean representations can have different costs; sharing a gate across outputs also means the cost of a local change depends on the entire reachable DAG.
 
-Functional validity (`PASS`) and satisfaction of the target delay are distinct evaluator outcomes. The project does not assume an undisclosed grading formula or claim globally minimum circuit area.
+The study investigates three questions: how to exploit structural sharing, how to allocate finite search effort, and how to evaluate competing synthesis strategies when circuit quality and computational costs conflict.
 
-## Integrated Final
+![Research framework linking Boolean equivalence, resource-constrained search and mapped network cost](Stage%202%20Formal%20Report/figures/phase_c_framework.png)
 
-Integrated Final is the collaborative final solver. The archive pins the source to `59e3350` and preserves its provenance, build instructions, and public test records. The integration adapts J51 mapping and R10.0 cut rewriting and adds its own variable-order scheduling, shared-output selection, and timing recovery. The course submission status is unverified. [Source and build](Final_integration/) · [Integration audit and matched evaluation](Final_integration/integration/AUDIT.md)
+The problem uses explicit truth tables, not compact industrial RTL. The primary matched benchmark comprises 50 distinct released course cases with 8–20 input variables and time limits of 0.1–100 seconds. Area and delay are abstract weighted gate costs rather than measured silicon characteristics.
 
-The executable first completes a natural-order BDD mapping, then schedules BDD order screening and the imported J51 portfolio. It ranks complete shared DAGs against a one-unit internal delay reserve. When admitted, it mixes output cones, polishes cuts with the inherited SOP mapper, explores shared factors and repairs late paths. An output still late to the stated target can trigger exact cofactor reconstruction. [Integrated source](Final_integration/src/synth_stage2.cpp) · [Formal Report](Stage%202%20Formal%20Report/main.pdf)
+## Two synthesis architectures
 
-In both matched repeats, **all four solvers passed all 50 released cases and met every delay target**. Integrated Final had at least one delay unit of slack on each public case. It reduced aggregate area by **22.6% versus Z1** and **14.4% versus R10.0**, using **2.14–2.20× R10.0's summed synthesis time**. Independent replay checked all 100 integrated netlists. The comparison measures the architecture and its search budget together. [Matched results](Final_integration/integration/data/public_summary.csv) · [Paired results](Final_integration/integration/data/matched_pairs.csv)
+| | R10.0 — independent research freeze | Integrated Final — collaborative solver |
+|---|---|---|
+| Core strategy | BDD-based candidate construction, bounded four-leaf SOP/Shannon resynthesis, guarded repeated SOP | Diverse BDD and J51 mapping candidates, shared output-cone selection, inherited cut mapper, conditional timing recovery |
+| Observed operating point | Lower synthesis time and greater time-budget headroom | Lower aggregate weighted area |
+| Implementation | [Source](UFUG2106_Round10_0_Delivery/submission/synth.cpp) · [Delivery](UFUG2106_Round10_0_Delivery/) | [Source](Final_integration/src/synth_stage2.cpp) · [Build and provenance](Final_integration/) |
 
-![Matched repeat 1 whole-system area and time, alongside timing-slack distributions](Stage%202%20Formal%20Report/figures/phase_c_systems.png)
+Both architectures use established Boolean representation and rewriting techniques. The manuscript develops exact marginal-area accounting, a counterexample to greedy cone selection, and the conditions under which cut replacement preserves equivalence and timing. The independent studies investigate candidate coverage, search quotas, and repeated optimization, rather than treating extra runtime as an unconditional benefit.
 
-Each of J51, R10.0 and Integrated Final used less total time and weighted area than Z1 in both matched repeats. Integrated Final used the least area, and J51 the least total time. These two metrics omit per-case margin and limit exposure. The matched case data also show that 43 of 50 cases improve in area relative to R10.0, while the three largest gains supply 60.75% of repeat 1's gross savings. In each repeat, nine cases improve both weighted area and circuit delay, twelve reduce area at equal delay, and twenty-two reduce area with higher delay. The 22 slower circuits still meet their individual delay targets.
+## Experimental evidence
 
-![Absolute, cumulative and bank-level weighted-area contributions relative to R10.0](Stage%202%20Formal%20Report/figures/phase_c_contributions.png)
+The later four-solver matched experiment evaluates the same 50 cases in two repeats (400 records). The historical evaluator accepted every record and every delay target was met. Separate archived exhaustive replay verifies the 100 Integrated Final outputs.
 
-The upstream ZIP acceptance runs separately passed all 50 public cases and targets in each of three repeats, with total areas of 884,234, 876,694, and 876,694. The upstream freeze record lists 168/168 targets on the development banks, 55/56 on four designated validation banks, and 28/28 on two banks generated after the final ZIP freeze. The four validation banks were prospective in one snapshot and labeled development in the later extended-window snapshot. The freeze grouping preserves their upstream designation. Across the six banks, 83/84 targets were met in 72 generated networks and twelve observations of two repeated exact-delay controls. One generated case remains late at delay 28 against target 27. [Upstream public results](Final_integration/reports/stage2-timing-20261124/public-runs.csv) · [Generated case and witness](Final_integration/reports/stage2-timing-20261124/residual.csv)
+| Solver | Repeat 1 weighted area | Repeat 1 synthesis time (s) | Repeat 2 weighted area | Repeat 2 synthesis time (s) |
+|---|---:|---:|---:|---:|
+| Z1 | 1,127,450 | 37.151 | 1,127,196 | 36.954 |
+| J51 | 1,037,549 | 8.663 | 1,037,549 | 9.419 |
+| R10.0 | 1,019,547 | 14.736 | 1,019,547 | 15.047 |
+| Integrated Final | 872,813 | 32.350 | 872,919 | 32.243 |
 
-## Independent Stage 2 research freeze — R10.0
+- R10.0 reduces summed weighted area by approximately 9.6% relative to Z1 in the four-solver matched experiment. This is an aggregate result, not uniform casewise superiority.
+- Integrated Final reduces summed area by approximately 14.4% relative to R10.0, with 2.14–2.20 times its summed synthesis runtime. It has smaller area on 43 of 50 cases in each repeat.
+- Integrated Final achieves area within 1.10 times the best observed result among the four solvers on 47/50 cases in both repeats.
 
-R10.0 is the selected solver from Jincan Li's independent Stage 2 research. Its bounded cut mapper and repeat-SOP settings carry into Integrated Final. The original controller and controlled experiments remain documented in the independent delivery and the unified trial log. [Frozen R10.0 source](UFUG2106_Round10_0_Delivery/submission/) · [Full delivery](UFUG2106_Round10_0_Delivery/)
+![Absolute and cumulative area contributions of Integrated Final relative to R10.0, repeat 1](Stage%202%20Formal%20Report/figures/phase_c_contributions.png)
 
-### Main approach
+**[Matched case data](Final_integration/integration/data/matched_case_metrics.csv)** · [Integration audit](Final_integration/integration/AUDIT.md) · [Derived analysis](Stage%202%20Formal%20Report/secondary_analysis/derived/analysis.json)
 
-1. **Exact construction and representation diversity:** build candidate circuits through Shannon/BDD-based plans and other available Boolean forms; detect simple structures where the time/resource budget warrants a specialized path.
-2. **Cost-aware mapped network:** map to permitted gates, share reusable signals with structural hashing, and recover circuit timing/area on the output-reachable DAG.
-3. **Bounded four-leaf rewriting:** represent cut functions by complete truth signatures; explore SOP- and Shannon-oriented alternatives subject to pruning and resource checks.
-4. **Global selection and guarded refinement:** compare completed networks rather than accepting a purely local gate-count estimate. The ordinary default employs the R8.6 `extra_sop` selection and an optional R10.0 `repeat_sop` pass, accepted only for strict whole-network area reduction while meeting the target.
-5. **Final serialization:** prune unused gates and produce a topologically ordered netlist. Short-limit and RAM-guarded cases may take different source-defined paths.
+### Why a single ranking is insufficient
 
-For formal definitions, pseudocode, correctness assumptions, implementation details and experimental results, see [`Stage 2 Formal Report/main.pdf`](Stage%202%20Formal%20Report/main.pdf) and its [LaTeX source](Stage%202%20Formal%20Report/main.tex).
+The retrospective analysis compares ratios of sums, arithmetic and geometric mean ratios, performance profiles, observed Pareto sets, and constrained selection.
 
-### Stage 2 development: area and delay
+Integrated Final's area advantage over R10.0 persists across all three principal aggregation methods. The R10.0–Z1 area comparison changes with the aggregation convention. R10.0 is nondominated in geometric mean area, delay and runtime, yet a strict convex-combination certificate proves that it cannot minimize any nonnegative linear weighted sum of those three particular normalized metrics over the four observed solvers. It is selected instead when minimizing geometric mean area subject to illustrative aggregate delay and runtime bounds equal to its own.
 
-![Stage 2 historical area savings and delay changes across feasible research milestones](Stage%202%20Formal%20Report/Research_Trial_Log/figures/14_stage2_area_delay_trajectory.png)
+These decision rules are retrospective, not official scoring weights. The [evaluation protocol](Stage%202%20Formal%20Report/secondary_analysis/PROTOCOL.md) and [analysis code](Stage%202%20Formal%20Report/secondary_analysis/analyze.py) specify the definitions and allow the comparisons to be regenerated.
 
-*Stage 2 milestone trajectory.* The upper panel tracks weighted area saved against R7.2 on the **25 released Stage 2 cases**; the lower panel tracks the corresponding change in the sum of circuit delays. Only checkpoints with **25/25 functional PASS and delay targets met** are included (R7's incomplete 24/25 result is omitted). These archived milestone snapshots show the path of development, **not** the isolated causal effect of each feature. [Source data](Stage%202%20Formal%20Report/Research_Trial_Log/data/stage2_full_milestone_trace.csv) · [Chart-generation script](Stage%202%20Formal%20Report/Research_Trial_Log/scripts/plot_high_resolution_comparisons.py).
+## Research materials and reproduction
 
-### Historical public-case comparison
+| Resource | Purpose |
+|---|---|
+| [Academic manuscript](Stage%202%20Formal%20Report/main.pdf) · [LaTeX](Stage%202%20Formal%20Report/main.tex) | Mathematical models, proofs, both architectures, controlled studies and multi-objective evaluation |
+| [Unified research trial log](Stage%202%20Formal%20Report/Research_Trial_Log/UFUG2106_Stage2_Research_Trial_Log_v3.pdf) | Historical research iterations, positive and negative findings, and original experiments |
+| [Original trial log](trial_log_record.pdf) | Preserved early research record |
+| [Quick start](QUICK_START.md) | Build the two solvers and verify an included example; rebuild the manuscript |
+| [Literature matrix](Stage%202%20Formal%20Report/LITERATURE_MATRIX.md) · [Claim–evidence matrix](Stage%202%20Formal%20Report/CLAIM_EVIDENCE_MATRIX.md) | Citation roles and traceability of mathematical and empirical claims |
+| [Revision audit](Stage%202%20Formal%20Report/FINAL_REVISION_AUDIT.md) · [Report build guide](Stage%202%20Formal%20Report/README.md) | Numerical checks, compilation and known reproduction limitations |
 
-The **first historical matched repeat** compares submitted Stage 1 (Z1) with R10.0 on the same 50 released truth tables (25 from each stage):
+The manuscript's secondary analysis can be reproduced without new synthesis runs using the retained matched CSV records. The earlier trial log and original evidence are preserved. Original course inputs, specification and evaluator are not redistributed; full historical replay requires authorized access and the corresponding archive dependencies.
 
-| Metric | Submitted Stage 1 (Z1) | Independent Stage 2 (R10.0) |
-|---|---:|---:|
-| Functional PASS | 50/50 | **50/50** |
-| Delay target met | 50/50 | **50/50** |
-| Sum of weighted gate area | 1,144,244 | **1,019,547** |
-| Net area change | — | **−124,697 (−10.90%)** |
+## Limitations
 
-R10.0 has smaller area on 18 cases and larger area on 32; the aggregate improvement is concentrated in a subset of cases. A second paired repeat confirmed the same direction of the per-case differences, while exact runtime and area values can vary with time-bounded search. The result is a **whole-solver comparison**, not a claim that the final SOP pass alone produced the aggregate gain.
+The benchmark is a fixed collection, and two repeats do not constitute 100 independent cases. The comparison evaluates complete solvers with different internal search allowances, not an equal-budget causal comparison. A generated case remains late at delay 28 against a feasible target of 27 ([archived residual](Final_integration/reports/stage2-timing-20261124/residual.csv)). The study establishes neither global circuit optimality nor general performance superiority; no official score or hidden-case claim is made.
 
-The historical casewise CSV retains both repeats. The current Formal Report appendix covers the later four-method matched experiment. [Historical casewise data](Stage%202%20Formal%20Report/data/matched_case_metrics.csv) · [Numerical checks](Stage%202%20Formal%20Report/verify.py)
+## Authorship and acknowledgements
 
-![Signed area changes on all 50 released cases, comparing the submitted Stage 1 solver Z1 with Stage 2 R10.0](Stage%202%20Formal%20Report/Research_Trial_Log/figures/07_matched_area_rank_reversal.png)
-
-*Why the aggregate result needs a casewise view.* In the **first matched repeat**, the 18 improved cases contribute **160,696 weighted area units saved**, while 32 regressions offset **35,999 units**, for a net reduction of **124,697 units**. The result is driven by the magnitude of improvements, not by winning on most cases; the plot compares **the entire submitted Z1 and R10.0 solvers**, not one isolated optimization pass. [Full matched data](Stage%202%20Formal%20Report/data/matched_case_metrics.csv) · [Related cumulative view](Stage%202%20Formal%20Report/Research_Trial_Log/figures/08_matched_cumulative_contribution.png).
-
-
-## Publication and reproduction
-
-The original course specification, benchmark inputs, and official evaluator are not redistributed due to copyright and course-material restrictions. Full benchmark replay requires authorized access to those materials; the historical experimental records remain available.
-
-Only the two final solver packages are included; earlier versions are documented in the research log. The reports are preserved in their original edition. No official score or hidden-case claim is made.
-
-## Acknowledgements
-
-Jincan Li developed J51 and led the independent optimization research culminating in R10.0. Zeyun Du authored Z1 and led the final team integration, including additional scheduling and timing-recovery work. The final integrated solver is collaborative and incorporates J51 and R10.0 methods. Original source attribution and report authorship are preserved.
+Jincan Li developed J51 and led the independent optimization research culminating in R10.0, including the cut mapper reused in the integration. Zeyun Du authored Z1 and coordinated collaborative final integration and validation, including its area and timing objectives. The manuscript preserves both authors' contributions, original source attribution, and disclosures of generative AI assistance with implementation, experiment tooling, mathematical exposition and drafting.
